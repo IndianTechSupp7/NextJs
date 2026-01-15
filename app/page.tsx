@@ -1,65 +1,209 @@
-import Image from "next/image";
+import Animation from "@/components/Animation";
+import AppeareText from "@/components/AppeareText";
+import Btn from "@/components/Btn";
+import { animate, delay, Variants } from "motion";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-client";
+import React from "react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="text-2xl text-center bg-bg">
+      <div className="w-full">
+        <Hero />
+        <Contetnt />
+      </div>
     </div>
   );
 }
+
+const containerVariants = {
+  animate: {
+    transition: {
+      staggerChildren: 0.1, // Now the parent knows how to space out children
+    },
+  },
+};
+
+const descriptionVariants = {
+  initial: {
+    y: -30,
+    opacity: 0,
+  },
+  animate: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.4,
+      delay: 0.5,
+    },
+  },
+};
+
+const lottieVariants = {
+  initial: {
+    y: 30,
+    opacity: 0,
+  },
+  exit: {
+    y: -30,
+  },
+  animate: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.4,
+      delay: 0.2,
+    },
+  },
+};
+
+const rightSideLabelVariants = {
+  initial: {
+    x: 50,
+    opacity: 0,
+  },
+  animate: {
+    x: 0,
+    opacity: 1,
+  },
+};
+
+const rightContainerVariants: Variants = {
+  animate: {
+    transition: {
+      staggerChildren: 0.2, // Now the parent knows how to space out children
+      delayChildren: 0.3,
+    },
+  },
+};
+
+const Hero = () => {
+  return (
+    <motion.div
+      layoutId="shared-rect"
+      className="w-full h-[75vh] bg-secondary flex flex-row items-center justify-between px-20"
+    >
+      <div className="w-1/3 flex flex-col items-start gap-10 ">
+        <motion.h1
+          variants={containerVariants}
+          initial="initial"
+          animate="animate"
+          className="text-7xl text-left w-8/10 leading-22 font-inria font-bold "
+        >
+          <AppeareText>Build Healthy</AppeareText>
+          <AppeareText>Lifestyle</AppeareText>
+          <AppeareText>With Us</AppeareText>
+        </motion.h1>
+        <motion.div
+          animate="animate"
+          initial="initial"
+          className="text-left text-lg w-7/11 text-tt"
+        >
+          <AppeareText variants={descriptionVariants}>
+            Mindfulness and virtual yoga practice with friends around the world
+          </AppeareText>
+        </motion.div>
+        <Btn text="Get Started" />
+      </div>
+      <AnimatePresence>
+        <AppeareText
+          variants={lottieVariants}
+          className="fixed left-1/2 top-20 -translate-x-1/2 w-1/3 aspect-square"
+        >
+          <Animation />
+        </AppeareText>
+      </AnimatePresence>
+      <motion.div
+        variants={rightContainerVariants}
+        initial="initial"
+        animate="animate"
+        className="w-[30%] flex flex-col items-start gap-10 "
+      >
+        <AppeareText
+          variants={rightSideLabelVariants}
+          className="flex flex-col items-start gap-3 text-left"
+        >
+          <h2 className=" font-inria font-bold">Yoga & Meditation</h2>
+          <p className="text-left text-lg w-7/11 text-tt">
+            Mindfulness and virtual yoga practice with friends around the world.
+          </p>
+        </AppeareText>
+        <AppeareText
+          variants={rightSideLabelVariants}
+          className="flex flex-col items-start gap-3 text-left"
+        >
+          <h2 className=" font-inria font-bold">Pro Instructor</h2>
+          <p className="text-left text-lg w-7/11 text-tt">
+            Mindfulness and virtual yoga practice with friends around the world.
+          </p>
+        </AppeareText>
+        <AppeareText
+          variants={rightSideLabelVariants}
+          className="flex flex-col items-start gap-3 text-left"
+        >
+          <h2 className=" font-inria font-bold">Quality Contents</h2>
+          <p className="text-left text-lg w-7/11 text-tt">
+            Mindfulness and virtual yoga practice with friends around the world.
+          </p>
+        </AppeareText>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const Contetnt = () => {
+  return (
+    <div className="w-full h-[25vh] flex ">
+      <div className="flex-1 h-full flex justify-around items-center">
+        <Card
+          title="10+ Years"
+          description="professional Experience"
+          icon={<PalceholderIcon />}
+        />
+        <Card
+          title="120 Trainers"
+          description="professional Experience"
+          icon={<PalceholderIcon />}
+        />
+        <Card
+          title="365+ Classes"
+          description="professional Experience"
+          icon={<PalceholderIcon />}
+        />
+      </div>
+      <div className="w-1/3 h-full bg-slate-950 flex flex-col justify-center items-center">
+        <h3 className="font-inria text-5xl text-white p-3">122K+</h3>
+        <p className="text-white text-sm">Members Worldwide</p>
+      </div>
+    </div>
+  );
+};
+
+const Card = ({
+  title,
+  description,
+  icon,
+}: {
+  title: string;
+  description: string;
+  icon?: React.ReactNode;
+}) => {
+  return (
+    <div className="flex flex-col items-start gap-4">
+      {icon}
+      <div className="flex flex-col gap-0 items-start">
+        <h3 className="font-inria font-bold p-1">{title}</h3>
+        <p className="text-lg text-tt">{description}</p>
+      </div>
+    </div>
+  );
+};
+
+const PalceholderIcon = ({ className }: { className?: string }) => {
+  return (
+    <div
+      className={"w-20 aspect-square rounded-full bg-secondary/30 " + className}
+    ></div>
+  );
+};

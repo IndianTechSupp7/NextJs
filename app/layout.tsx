@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Sono, Inria_Serif, Ubuntu } from "next/font/google";
+import NavBar from "@/components/NavBar";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const Inria = Inria_Serif({
+  variable: "--font-inria",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const sono = Sono({
+  variable: "--font-sono",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ubuntu = Ubuntu({
+  variable: "--font-ubuntu",
   subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -25,9 +33,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${sono.variable} ${Inria.variable} ${ubuntu.variable} antialiased relative`}
       >
-        {children}
+        <header>
+          <NavBar />
+        </header>
+        <main>{children}</main>
       </body>
     </html>
   );
